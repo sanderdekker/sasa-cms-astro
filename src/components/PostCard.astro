@@ -1,0 +1,80 @@
+---
+/**
+ * PostCard.astro
+ * Toont een blogpost als kaartje in een overzichtslijst.
+ *
+ * Gebruik:
+ *   <PostCard post={post} href={`/blog/${post.slug}`} />
+ *   <PostCard post={post} cmsBaseUrl="https://cms.example.com" />
+ */
+import type { PostCard as PostCardType } from '../types/payload.ts'
+
+interface Props {
+  post: PostCardType
+  /** URL waar het kaartje naartoe linkt (standaard: /blog/{slug}) */
+  href?: string
+  /** Basis-URL van het CMS voor afbeeldingen */
+  cmsBaseUrl?: string
+  /** Extra CSS classes op het artikel-element */
+  class?: string
+}
+
+const { post, href = `/blog/${post.slug}`, cmsBaseUrl = '', class: className = '' } = Astro.props
+
+const formattedDate = post.publishDate
+  ? new Date(post.publishDate).toLocaleDateString('nl-NL', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
+  : null
+
+const imageUrl = post.heroImage?.url
+  ? post.heroImage.url.startsWith('http')
+    ? post.heroImage.url
+    : `${cmsBaseUrl}${post.heroImage.url}`
+  : null
+
+const imageAlt = post.heroImage?.alt ?? post.title
+---
+
+<article class={`post-card ${className}`.trim()}>
+  <a href={href} class="post-card__link">
+    {imageUrl && (
+      <div class="post-card__image-wrapper">
+        <img
+          src={imageUrl}
+          alt={imageAlt}
+          width={post.heroImage?.width ?? 800}
+          height={post.heroImage?.height ?? 450}
+          loading="lazy"
+          decoding="async"
+          class="post-card__image"
+        />
+      </div>
+    )}
+
+    <div class="post-card__body">
+      {post.category && (
+        <span class="post-card__category">{post.category}</span>
+      )}
+
+      <h2 class="post-card__title">{post.title}</h2>
+
+      {post.excerpt && (
+        <p class="post-card__excerpt">{post.excerpt}</p>
+      )}
+
+      <footer class="post-card__meta">
+        {formattedDate && (
+          <time datetime={post.publishDate ?? ''} class="post-card__date">
+            {formattedDate}
+          </time>
+        )}
+        {post.readTime && (
+          <span class="post-card__readtime">{post.readTime}</span>
+        )}
+      </footer>
+    </div>
+  </a>
+</article>

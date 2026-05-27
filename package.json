@@ -1,0 +1,17 @@
+{
+  "name": "@sasa/cms-astro",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Astro componenten voor het renderen van Payload CMS content",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "keywords": ["astro", "payload", "cms", "components"],
+  "peerDependencies": {
+    "astro": ">=4.0.0"
+  },
+  "devDependencies": {
+    "astro": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

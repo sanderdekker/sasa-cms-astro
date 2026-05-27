@@ -1,0 +1,24 @@
+---
+import type { FAQBlock } from '../../types/payload.ts'
+
+interface Props extends FAQBlock {
+  class?: string
+}
+
+const { heading = 'Veelgestelde vragen', items, class: className = '' } = Astro.props
+---
+
+<section class={`faq-block ${className}`.trim()}>
+  {heading && (
+    <h2 class="faq-block__heading">{heading}</h2>
+  )}
+
+  <dl class="faq-block__list">
+    {items.map((item) => (
+      <div class="faq-block__item">
+        <dt class="faq-block__question">{item.question}</dt>
+        <dd class="faq-block__answer">{item.answer}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

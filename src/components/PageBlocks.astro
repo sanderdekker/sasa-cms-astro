@@ -1,0 +1,40 @@
+---
+/**
+ * PageBlocks.astro
+ * Rendert een array van blokken uit Payload CMS.
+ * Kijkt op blockType en laadt het juiste subcomponent.
+ *
+ * Gebruik:
+ *   <PageBlocks blocks={page.blocks} cmsBaseUrl="https://cms.example.com" />
+ */
+import type { PageBlock, HeroBlock, TextSectionBlock, ImageBlock as ImageBlockType, FAQBlock } from '../types/payload.ts'
+import HeroBlockComponent from './blocks/HeroBlock.astro'
+import TextSectionBlockComponent from './blocks/TextSectionBlock.astro'
+import ImageBlockComponent from './blocks/ImageBlock.astro'
+import FAQBlockComponent from './blocks/FAQBlock.astro'
+
+interface Props {
+  blocks: PageBlock[]
+  /** Basis-URL van het CMS voor afbeeldingen */
+  cmsBaseUrl?: string
+}
+
+const { blocks, cmsBaseUrl = '' } = Astro.props
+---
+
+{blocks.map((block) => (
+  <Fragment>
+    {block.blockType === 'hero' && (
+      <HeroBlockComponent {...(block as HeroBlock)} cmsBaseUrl={cmsBaseUrl} />
+    )}
+    {block.blockType === 'textSection' && (
+      <TextSectionBlockComponent {...(block as TextSectionBlock)} cmsBaseUrl={cmsBaseUrl} />
+    )}
+    {block.blockType === 'image' && (
+      <ImageBlockComponent {...(block as ImageBlockType)} cmsBaseUrl={cmsBaseUrl} />
+    )}
+    {block.blockType === 'faq' && (
+      <FAQBlockComponent {...(block as FAQBlock)} />
+    )}
+  </Fragment>
+))}

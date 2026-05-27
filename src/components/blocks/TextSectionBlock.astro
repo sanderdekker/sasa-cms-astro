@@ -1,0 +1,18 @@
+---
+import type { TextSectionBlock } from '../../types/payload.ts'
+import RichText from '../RichText.astro'
+
+interface Props extends TextSectionBlock {
+  cmsBaseUrl?: string
+  class?: string
+}
+
+const { heading, content, cmsBaseUrl = '', class: className = '' } = Astro.props
+---
+
+<section class={`text-section-block ${className}`.trim()}>
+  {heading && (
+    <h2 class="text-section-block__heading">{heading}</h2>
+  )}
+  <RichText content={content} cmsBaseUrl={cmsBaseUrl} class="text-section-block__content" />
+</section>

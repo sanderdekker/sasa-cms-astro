@@ -1,0 +1,28 @@
+---
+/**
+ * RichText.astro
+ * Rendert de Lexical JSON output van Payload CMS als HTML.
+ *
+ * Gebruik:
+ *   <RichText content={post.body} />
+ *   <RichText content={post.body} cmsBaseUrl="https://cms.example.com" class="prose" />
+ */
+import type { LexicalContent } from '../types/payload.ts'
+import { lexicalToHtml } from '../utils/lexicalToHtml.ts'
+
+interface Props {
+  content: LexicalContent | null | undefined
+  /** Basis-URL van het CMS, nodig als afbeeldings-URLs relatief zijn */
+  cmsBaseUrl?: string
+  /** Extra CSS classes op de wrapper-div */
+  class?: string
+}
+
+const { content, cmsBaseUrl = '', class: className = '' } = Astro.props
+
+const html = lexicalToHtml(content, cmsBaseUrl)
+---
+
+{html && (
+  <div class={`richtext ${className}`.trim()} set:html={html} />
+)}

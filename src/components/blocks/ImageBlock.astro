@@ -1,0 +1,27 @@
+---
+import type { ImageBlock } from '../../types/payload.ts'
+
+interface Props extends ImageBlock {
+  cmsBaseUrl?: string
+  class?: string
+}
+
+const { image, caption, fullWidth = false, cmsBaseUrl = '', class: className = '' } = Astro.props
+
+const imageUrl = image.url.startsWith('http') ? image.url : `${cmsBaseUrl}${image.url}`
+---
+
+<figure class={`image-block ${fullWidth ? 'image-block--full' : ''} ${className}`.trim()}>
+  <img
+    src={imageUrl}
+    alt={image.alt ?? caption ?? ''}
+    width={image.width ?? 1200}
+    height={image.height ?? 800}
+    loading="lazy"
+    decoding="async"
+    class="image-block__img"
+  />
+  {caption && (
+    <figcaption class="image-block__caption">{caption}</figcaption>
+  )}
+</figure>

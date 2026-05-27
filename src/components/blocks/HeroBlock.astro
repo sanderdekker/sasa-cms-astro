@@ -1,0 +1,44 @@
+---
+import type { HeroBlock } from '../../types/payload.ts'
+
+interface Props extends HeroBlock {
+  cmsBaseUrl?: string
+  class?: string
+}
+
+const { heading, subheading, image, ctaLabel, ctaHref, cmsBaseUrl = '', class: className = '' } = Astro.props
+
+const imageUrl = image?.url
+  ? image.url.startsWith('http') ? image.url : `${cmsBaseUrl}${image.url}`
+  : null
+---
+
+<section class={`hero-block ${className}`.trim()}>
+  {imageUrl && (
+    <div class="hero-block__image-wrapper">
+      <img
+        src={imageUrl}
+        alt={image?.alt ?? heading}
+        width={image?.width ?? 1200}
+        height={image?.height ?? 600}
+        loading="eager"
+        decoding="async"
+        class="hero-block__image"
+      />
+    </div>
+  )}
+
+  <div class="hero-block__content">
+    <h1 class="hero-block__heading">{heading}</h1>
+
+    {subheading && (
+      <p class="hero-block__subheading">{subheading}</p>
+    )}
+
+    {ctaLabel && ctaHref && (
+      <a href={ctaHref} class="hero-block__cta">
+        {ctaLabel}
+      </a>
+    )}
+  </div>
+</section>
